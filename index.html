@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motunrayo's Little World ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink: #e9a9c2;
+  --deep: #a65e7e;
+  --cream: #fffaf5;
+  --lavender: #eee8fa;
+  --text: #604b57;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 10%, #f8e2eb, transparent 35%),
+    radial-gradient(circle at 90% 85%, #eee8fa, transparent 35%),
+    var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+header {
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--deep);
+}
+
+.header-note {
+  font-size: 12px;
+  color: #a88b9b;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px 22px 70px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 15px 55px;
+  animation: appear 1s ease;
+}
+
+.eyebrow {
+  color: var(--deep);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 8vw, 65px);
+  line-height: 1.15;
+  color: #a65e7e;
+  font-weight: 600;
+}
+
+h1 span {
+  color: #d58daa;
+}
+
+.subtitle {
+  margin-top: 18px;
+  color: #977e8c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.hero-art {
+  font-size: 76px;
+  margin: 25px 0;
+  animation: float 3s ease-in-out infinite;
+}
+
+.primary-btn {
+  border: none;
+  background: linear-gradient(120deg, #e8a9c1, #c98eae);
+  color: white;
+  padding: 15px 28px;
+  border-radius: 30px;
+  box-shadow: 0 8px 22px #d99dbd55;
+  transition: .25s;
+  font-weight: 600;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px #d99dbd77;
+}
+
+.section {
+  margin-top: 45px;
+  animation: appear .6s ease;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 23px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: #a65e7e;
+}
+
+.section-heading p {
+  color: #a18a97;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.activities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.activity {
+  background: #ffffffb8;
+  border: 1px solid #f1dce5;
+  border-radius: 22px;
+  padding: 23px 13px;
+  text-align: center;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.activity:hover {
+  transform: translateY(-6px);
+  background: white;
+  box-shadow: 0 12px 30px #d6a7bb33;
+}
+
+.activity .emoji {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.activity h3 {
+  font-family: 'Playfair Display', serif;
+  color: #a65e7e;
+  font-size: 17px;
+}
+
+.activity p {
+  color: #a18a97;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.game {
+  display: none;
+  margin-top: 35px;
+  background: #ffffffc9;
+  border: 1px solid #f0dce5;
+  padding: 28px;
+  border-radius: 25px;
+  text-align: center;
+  animation: appear .4s ease;
+}
+
+.game.active {
+  display: block;
+}
+
+.game h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: var(--deep);
+  margin-bottom: 10px;
+}
+
+.game p {
+  color: #9c8291;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.choice {
+  background: #fbedf3;
+  border: 1px solid #f0d4e1;
+  border-radius: 16px;
+  padding: 15px 20px;
+  color: #a65e7e;
+  min-width: 125px;
+  transition: .2s;
+}
+
+.choice:hover, .choice.selected {
+  background: #e8b0c7;
+  color: white;
+}
+
+.feedback {
+  margin-top: 20px;
+  min-height: 25px;
+  color: #a65e7e;
+  font-size: 13px;
+}
+
+.envelopes {
+  display: flex;
+  justify-content: center;
+  gap: 17px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+
+.envelope {
+  border: 0;
+  border-radius: 18px;
+  background: #f8e7ef;
+  width: 85px;
+  height: 85px;
+  font-size: 36px;
+  transition: .25s;
+}
+
+.envelope:hover {
+  transform: rotate(-7deg) scale(1.08);
+}
+
+.flower-area {
+  padding: 20px;
+}
+
+.flower {
+  font-size: 90px;
+  margin: 15px;
+  transition: .4s;
+}
+
+.progress {
+  background: #f3e4eb;
+  height: 8px;
+  border-radius: 20px;
+  margin: 22px auto;
+  max-width: 300px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #d991b0;
+  transition: .4s;
+}
+
+.back-btn {
+  border: 0;
+  background: none;
+  color: #b07b94;
+  margin-top: 23px;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  font-size: 12px;
+  color: #b094a3;
+}
+
+#toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 100px);
+  background: #a65e7e;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-size: 13px;
+  transition: .35s;
+  z-index: 10;
+}
+
+#toast.show {
+  transform: translate(-50%, 0);
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 600px) {
+  header { padding: 20px 6%; }
+  .activities { grid-template-columns: 1fr; }
+  .activity {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 17px;
+    padding: 17px;
+  }
+  .activity .emoji { margin: 0; }
+  .game { padding: 23px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♡ Little World</div>
+  <div class="header-note">a happy little place 🎀</div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="eyebrow">A little place of happiness</div>
+    <h1>Motunrayo's<br><span>Little World</span> ♡</h1>
+    <div class="hero-art">🧸</div>
+    <p class="subtitle">
+      Hey, Motunrayo! Welcome to your little world.<br>
+      There's a little fun waiting for you. Go explore.
+    </p>
+    <button class="primary-btn" onclick="document.getElementById('activities').scrollIntoView({behavior:'smooth'})">
+      Let's explore ♡
+    </button>
+  </section>
+
+  <section class="section" id="activities">
+    <div class="section-heading">
+      <h2>Pick something fun</h2>
+      <p>Choose whatever catches your eye ✨</p>
+    </div>
+
+    <div class="activities">
+      <div class="activity" onclick="openGame('thisthat')">
+        <div class="emoji">🎀</div>
+        <div>
+          <h3>This or That</h3>
+          <p>Some impossible little choices.</p>
+        </div>
+      </div>
+
+      <div class="activity" onclick="openGame('envelopes')">
+        <div class="emoji">💌</div>
+        <div>
+          <h3>Mystery envelopes</h3>
+          <p>Pick one and see what's inside.</p>
+        </div>
+      </div>
+
+      <div class="activity" onclick="openGame('flower')">
+        <div class="emoji">🌷</div>
+        <div>
+          <h3>Grow a flower</h3>
+          <p>A tiny garden just for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="game" id="thisthat">
+    <h2>This or That? 🎀</h2>
+    <p>Let's see what you'd pick.</p>
+    <h3 id="question" style="margin-top:25px;color:#a65e7e;font-size:18px;">Sunsets or sunrises?</h3>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="answer"></div>
+    <button class="back-btn" id="next-question" onclick="nextQuestion()">Next question →</button>
+    <br>
+    <button class="back-btn" onclick="closeGames()">Back to activities</button>
+  </section>
+
+  <section class="game" id="envelopes">
+    <h2>Pick an envelope 💌</h2>
+    <p>There might be something cute inside.</p>
+    <div class="envelopes">
+      <button class="envelope" onclick="openEnvelope(0)">💌</button>
+      <button class="envelope" onclick="openEnvelope(1)">💌</button>
+      <button class="envelope" onclick="openEnvelope(2)">💌</button>
+    </div>
+    <div class="feedback" id="envelope-message"></div>
+    <button class="back-btn" onclick="closeGames()">Back to activities</button>
+  </section>
+
+  <section class="game" id="flower">
+    <h2>A little flower garden 🌷</h2>
+    <p>Give your little flower some love.</p>
+    <div class="flower-area">
+      <div class="flower" id="flower-emoji">🌱</div>
+      <p id="flower-message">Your flower is waiting for you!</p>
+      <div class="progress">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+      <button class="primary-btn" onclick="waterFlower()">Water your flower 💧</button>
+    </div>
+    <button class="back-btn" onclick="closeGames()">Back to activities</button>
+  </section>
+
+</main>
+
+<footer>
+  Made with a little extra thought ♡
+  <br><br>
+  For you.
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const questions = [
+  ["Sunsets or sunrises?", "Sunsets 🌅", "Sunrises 🌄"],
+  ["Beach or cosy movie night?", "Beach 🏖️", "Movie night 🍿"],
+  ["Calls or texting?", "Calls 📞", "Texting 💬"],
+  ["Flowers or teddy bears?", "Flowers 🌷", "Teddy bears 🧸"],
+  ["Staying in or going out?", "Staying in 🏡", "Going out ✨"]
+];
+
+let currentQuestion = 0;
+
+function openGame(id) {
+  closeGames();
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'center'});
+
+  if(id === 'thisthat') {
+    currentQuestion = 0;
+    showQuestion();
+  }
+}
+
+function closeGames() {
+  document.querySelectorAll('.game').forEach(g => g.classList.remove('active'));
+  document.getElementById('activities').scrollIntoView({behavior:'smooth'});
+}
+
+function showQuestion() {
+  const question = document.getElementById('question');
+  const choices = document.getElementById('choices');
+  const answer = document.getElementById('answer');
+  const nextButton = document.getElementById('next-question');
+
+  if(currentQuestion >= questions.length) {
+    question.textContent = "That's all for now! 🎀";
+    choices.innerHTML = '';
+    answer.textContent = "You made it through all five questions! 😂💗";
+    nextButton.style.display = 'none';
+    return;
+  }
+
+  const q = questions[currentQuestion];
+
+  question.textContent = q[0];
+  answer.textContent = '';
+  nextButton.style.display = 'inline-block';
+
+  choices.innerHTML = `
+    <button class="choice" onclick="choose(this)">${q[1]}</button>
+    <button class="choice" onclick="choose(this)">${q[2]}</button>
+  `;
+}
+
+function choose(button) {
+  const choiceButtons = document.querySelectorAll('.choice');
+
+  choiceButtons.forEach(b => {
+    b.disabled = true;
+    b.classList.remove('selected');
+  });
+
+  button.classList.add('selected');
+  document.getElementById('answer').textContent = 'Good choice! 😂💗';
+
+  setTimeout(nextQuestion, 900);
+}
+
+function nextQuestion() {
+  if(currentQuestion < questions.length) {
+    currentQuestion++;
+  }
+
+  showQuestion();
+}
+
+const envelopeMessages = [
+  "I don't think you realise just how pretty you are though 🥹💗",
+];
+
+let openedEnvelopes = [];
+
+function openEnvelope(index) {
+  if(openedEnvelopes.includes(index)) {
+    showToast("You've already opened this one! 😂");
+    return;
+  }
+
+  openedEnvelopes.push(index);
+  document.getElementById('envelope-message').textContent = envelopeMessages[index];
+  document.querySelectorAll('.envelope')[index].textContent = '💗';
+
+  if(openedEnvelopes.length === 3) {
+    showToast("You found all three surprises! 🎀");
+  }
+}
+
+let flowerLevel = 0;
+
+function waterFlower() {
+  flowerLevel = Math.min(flowerLevel + 1, 5);
+
+  const flowers = ['🌱','🌿','🌷','🌸','🌺','💐'];
+  const messages = [
+    "A little more love...",
+    "Look, it's growing!",
+    "It's getting prettier!",
+    "Almost there!",
+    "One more little bit!",
+    "Look what you grew! 🥹💗"
+  ];
+
+  document.getElementById('flower-emoji').textContent = flowers[flowerLevel];
+  document.getElementById('flower-message').textContent = messages[flowerLevel];
+  document.getElementById('progress').style.width = (flowerLevel * 20) + '%';
+
+  if(flowerLevel === 5) {
+    showToast("You grew your little flower! 🌷");
+  }
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+</script>
+
+</body>
+</html>
